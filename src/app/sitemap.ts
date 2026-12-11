@@ -20,8 +20,6 @@ const SECTIONS: [string, string][] = [
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [
     { url: BASE_URL, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
-    { url: `${BASE_URL}/sign-in`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE_URL}/sign-up`, changeFrequency: "monthly", priority: 0.8 },
   ];
 
   try {
@@ -31,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ]);
 
     for (const s of spaceRows) {
+      if (s.slug === "test-event") continue;
       const settings = (s.settings as Record<string, unknown>) || {};
       const enabled = SECTIONS.filter(([key]) => settings[key] === true);
       if (enabled.length === 0) continue;
@@ -51,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     for (const d of publicDecisions) {
+      if (d.slug === "test-event") continue;
       entries.push({
         url: `${BASE_URL}/public/${d.slug}/decisions/${d.number}`,
         lastModified: new Date(d.date),
